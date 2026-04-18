@@ -1,0 +1,11 @@
+.dashboard {
+  height: 100vh;
+  background: #020617;
+  color: white;
+  padding: 60px;
+}
+
+.dashboard h1 {
+  font-size: 42px;
+  color: #38bdf8;
+}

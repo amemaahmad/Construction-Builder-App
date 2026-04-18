@@ -1,0 +1,155 @@
+/* Auth.css - Login/Register Page Styles */
+
+/* CSS Variables matching project theme */
+:root {
+  --primary-bg: #0f172a;
+  --secondary-bg: #1a1e28;
+  --card-bg: rgba(30, 41, 59, 0.95);
+  --border-color: rgba(255, 255, 255, 0.2);
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --primary-blue: #38bdf8;
+  --secondary-blue: #0ea5e9;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --border-radius: 20px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.auth-container {
+  height: 100vh;
+  background: var(--primary-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('./background-image.jpg') no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.auth-box {
+  background: var(--card-bg);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border-color);
+  padding: 40px;
+  width: 360px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1s ease;
+}
+
+.auth-box h2 {
+  margin-bottom: 20px;
+  color: var(--primary-blue);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.auth-box input[type="text"],
+.auth-box input[type="email"],
+.auth-box input[type="password"],
+.auth-box select {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  outline: none;
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-primary);
+  font-size: 16px;
+  transition: var(--transition);
+}
+
+.auth-box input[type="text"]:focus,
+.auth-box input[type="email"]:focus,
+.auth-box input[type="password"]:focus,
+.auth-box select:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.auth-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  color: white;
+}
+
+.auth-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+}
+
+.auth-box p {
+  margin-top: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.auth-box span {
+  color: var(--primary-blue);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.auth-box span:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .auth-box {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .auth-container::before {
+    background-attachment: scroll;
+  }
+}
